@@ -26,3 +26,7 @@ npm run dev
 No credential harvesting, keylogging, identity spoofing, covert tracking, unauthorized traffic manipulation, or account automation is implemented. Use authorized APIs, explicit user consent, and isolated test environments.
 
 See `docs/INTEGRATIONS.md` for integration status and next steps.
+
+## Web Design Lab
+
+Master Studio includes an original, responsive Web Design Lab with live previews for layout, content-grid, and account-form patterns. The patterns are authored for this project; the upstream coursework repository is retained as a reference, not copied wholesale.
