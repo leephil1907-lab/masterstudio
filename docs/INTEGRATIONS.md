@@ -25,3 +25,13 @@ Both device modules use one shared setup flow. The frontend must not report a se
 The provider adapter is not yet vendor-specific. Before enabling managed sessions, select a provider whose terms and API support the required Android runtime, installation, interaction, lifecycle, and usage controls. A browser app-testing sandbox is not necessarily a persistent general-purpose cloud phone.
 
 For a future self-hosted route, use an Android-in-cloud runtime with a separately secured WebRTC streaming/control layer. Do not expose ADB or emulator management ports publicly. Keep provider credentials on the server, require authorization, enforce quotas and session expiry, and log session lifecycle events.
+
+
+## Web Design Lab — WebSiteDesign
+
+- Upstream: https://github.com/leephil1907-lab/WebSiteDesign (default branch: master)
+- Integration branch: `feat/web-design-lab`
+- Scope: original responsive hero, feature-grid, and accessible form examples with live preview and HTML snippet copy.
+- Source review: the upstream repository is coursework with nine experiment folders. It contains legacy fixed-width/float layouts and demonstration forms; these are reference material, not production-ready components.
+- Licensing: no license file was present in the inspected repository. The integration therefore uses newly authored implementations and does not copy upstream source files or image assets.
+- Boundaries: preview forms are visual examples only; no authentication, submission, tracking, or external publishing is connected.
