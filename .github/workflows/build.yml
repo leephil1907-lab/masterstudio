@@ -18,7 +18,7 @@ jobs:
       - run: npm run build
       - name: Smoke-test production API without starting billable devices
         run: |
-          DEVICE_API_ACCESS_KEY=ci-smoke-test-key NODE_ENV=production PORT=8080 npm start &
+          env -u GENYMOTION_API_TOKEN -u GENYMOTION_PHONE_RECIPE_UUID -u GENYMOTION_EMULATOR_RECIPE_UUID DEVICE_API_ACCESS_KEY=ci-smoke-test-key NODE_ENV=production PORT=8080 npm start &
           APP_PID=$!
           trap 'kill "$APP_PID" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do

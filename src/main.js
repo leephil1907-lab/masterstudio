@@ -1,6 +1,9 @@
 import './style.css';
+import './website-studio.css';
+import { mountWebsiteDesignStudio } from './website-studio.js';
 
 const modules = [
+  {name:'Website Design Studio', group:'WEBSITE STUDIO', icon:'✧', desc:'Explore responsive layouts, typography, reusable components, motion patterns and form design in an editable live preview.', status:'Ready', tags:['Web design','Live preview','Responsive'], url:'https://github.com/leephil1907-lab/WebSiteDesign', websiteStudio:true},
   {name:'TikTokLive', group:'LIVE & SOCIAL', icon:'◉', desc:'Livestream event monitoring and creator interaction workflows.', status:'Reference', tags:['Livestream','Events'], url:'https://github.com/leephil1907-lab/TikTokLive'},
   {name:'AutoSocial', group:'LIVE & SOCIAL', icon:'↗', desc:'Plan and review social publishing workflows using authorized APIs.', status:'Reference', tags:['Publishing','Planning'], url:'https://github.com/Katzca/AutoSocial'},
   {name:'Tiktok', group:'LIVE & SOCIAL', icon:'♪', desc:'TikTok-related source project; pending technical and license review.', status:'Review needed', tags:['TikTok','Research'], url:'https://github.com/running-libo/Tiktok'},
@@ -22,9 +25,9 @@ const modules = [
 ];
 
 const state = {query:'', group:'All modules', theme:'dark', deviceAccessKey:'', activeDeviceSession:null};
-const icon = (name) => ({dashboard:'▦',modules:'▧',live:'◉',video:'▷',ai:'✳',security:'⌘',settings:'⚙',devices:'▯'}[name] || '•');
+const icon = (name) => ({dashboard:'▦',modules:'▧',live:'◉',video:'▷',ai:'✳',security:'⌘',settings:'⚙',devices:'▯',website:'✧'}[name] || '•');
 const nav = [
-  ['dashboard','Overview'],['modules','Module library'],['devices','Cloud phone & emulator'],['live','Live & social'],['video','Video studio'],['ai','Local AI'],['security','Privacy & research'],['settings','Settings']
+  ['dashboard','Overview'],['modules','Module library'],['website','Website Studio'],['devices','Cloud phone & emulator'],['live','Live & social'],['video','Video studio'],['ai','Local AI'],['security','Privacy & research'],['settings','Settings']
 ];
 
 function render() {
@@ -35,7 +38,7 @@ function render() {
       <a class="brand" href="#" aria-label="Master Studio home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 24V8h4.2l6.8 9.1L22.8 8H27v16h-4V14.1l-7 9-7-9V24z" fill="currentColor"/></svg></span><span>master<span class="muted">studio</span><small>CREATOR OPERATING SYSTEM</small></span></a>
       <div class="workspace"><span class="workspace-avatar">MS</span><span><b>Master workspace</b><small>Personal environment</small></span><span class="chevron">⌄</span></div>
       <div class="nav-label">WORKSPACE</div>
-      <nav>${nav.map(([key,label])=>`<button class="nav-item ${(state.group==='All modules'&&key==='dashboard')||(state.group===label)?'active':''}" data-nav="${key}"><span class="nav-icon">${icon(key)}</span>${label}${key==='modules'?'<span class="nav-count">18</span>':''}</button>`).join('')}</nav>
+      <nav>${nav.map(([key,label])=>`<button class="nav-item ${(state.group==='All modules'&&key==='dashboard')||(state.group===label.toUpperCase())?'active':''}" data-nav="${key}"><span class="nav-icon">${icon(key)}</span>${label}${key==='modules'?'<span class="nav-count">19</span>':''}</button>`).join('')}</nav>
       <div class="sidebar-bottom"><div class="status-line"><span class="pulse"></span><span>Workspace operational</span></div><div class="profile"><div class="profile-avatar">C</div><div><b>Creator workspace</b><small>Local-first setup</small></div></div></div>
     </aside>
     <main class="main">
@@ -44,12 +47,12 @@ function render() {
         <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CREATOR COMMAND CENTER</div>
         <div class="hero-row"><div><h1>Make your workflow<br><span>work as one.</span></h1><p class="hero-copy">A modular home for livestreams, Android device sessions, video, creator tools, local AI, and privacy-first research.</p></div><div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><span class="hero-glyph">M<span>+</span></span><span class="art-label">SYSTEM / 001</span></div></div>
         <div class="metric-grid">
-          <article class="metric"><div class="metric-head"><span>CATALOGUED MODULES</span><span class="metric-icon">▧</span></div><div class="metric-value">18 <small>modules</small></div><div class="metric-foot"><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> Curated in one workspace</div></article>
+          <article class="metric"><div class="metric-head"><span>CATALOGUED MODULES</span><span class="metric-icon">▧</span></div><div class="metric-value">19 <small>modules</small></div><div class="metric-foot"><span class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> Curated in one workspace</div></article>
           <article class="metric"><div class="metric-head"><span>CONNECTED SERVICES</span><span class="metric-icon">⌁</span></div><div class="metric-value">0 <small>live adapters</small></div><div class="metric-foot">Connect and test each integration</div></article>
           <article class="metric"><div class="metric-head"><span>WORKSPACE MODE</span><span class="metric-icon">✳</span></div><div class="metric-value">Local <small>first</small></div><div class="metric-foot"><span class="green-dot"></span> You choose endpoints and access</div></article>
         </div>
         <div class="section-heading"><div><div class="eyebrow">CONTROL DECK</div><h2>Workspace modules</h2><p>Browse your toolkit and open the upstream source for each module.</p></div><button class="outline-btn" data-view-all>View all modules <span>↗</span></button></div>
-        <div class="toolbar"><div class="searchbox"><span>⌕</span><input id="search" placeholder="Search modules, tools, capabilities..." value="${state.query}" /><kbd>⌘ K</kbd></div><div class="filter-wrap"><span>FILTER</span><select id="group"><option>All modules</option><option>LIVE & SOCIAL</option><option>VIDEO & DISCOVERY</option><option>DEVICE STUDIO</option><option>CREATOR TOOLS</option><option>AI WORKSPACE</option><option>PRIVACY & RESEARCH</option><option>NETWORK & PRIVACY</option><option>DEVELOPER TOOLS</option></select></div></div>
+        <div class="toolbar"><div class="searchbox"><span>⌕</span><input id="search" placeholder="Search modules, tools, capabilities..." value="${state.query}" /><kbd>⌘ K</kbd></div><div class="filter-wrap"><span>FILTER</span><select id="group"><option>All modules</option><option>WEBSITE STUDIO</option><option>LIVE & SOCIAL</option><option>VIDEO & DISCOVERY</option><option>DEVICE STUDIO</option><option>CREATOR TOOLS</option><option>AI WORKSPACE</option><option>PRIVACY & RESEARCH</option><option>NETWORK & PRIVACY</option><option>DEVELOPER TOOLS</option></select></div></div>
         <div class="module-grid" id="module-grid">${filtered.slice(0,6).map(card).join('')}</div>
         <div class="all-modules-row"><span>Showing <b>${Math.min(filtered.length,6)}</b> of <b>${filtered.length}</b> matching modules</span><button class="text-btn" data-view-all>Explore module library →</button></div>
         <div class="bottom-grid"><article class="integration-panel"><div class="panel-top"><div><div class="eyebrow">INTEGRATION CENTER</div><h3>Bring your tools together.</h3></div><span class="panel-symbol">⌘</span></div><p>Each connector needs a verified adapter, secure configuration, and a real end-to-end test before it can be marked connected.</p><div class="integration-steps"><div><span>01</span><b>Review upstream</b><small>License, dependencies, permissions</small></div><div><span>02</span><b>Configure securely</b><small>Keep secrets off the frontend</small></div><div><span>03</span><b>Test & activate</b><small>Health checks and rollback plan</small></div></div><a href="https://github.com/leephil1907-lab/masterstudio/blob/main/docs/INTEGRATIONS.md" target="_blank" rel="noreferrer" class="panel-link">Read integration plan ↗</a></article>
@@ -73,9 +76,9 @@ function bind() {
   document.querySelector('#group').value=state.group;
   document.querySelector('#group').addEventListener('change',e=>{state.group=e.target.value;render();});
   document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';render();}));
-  document.querySelectorAll('[data-view-all]').forEach(b=>b.addEventListener('click',()=>{state.group='All modules';state.query='';render();document.querySelector('#group').value='All modules';document.querySelector('#search').focus();document.querySelector('#module-grid').innerHTML=modules.map(card).join('');document.querySelector('.all-modules-row span').innerHTML='Showing <b>18</b> catalogued modules';}));
-  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;const map={dashboard:'All modules',modules:'All modules',devices:'DEVICE STUDIO',live:'LIVE & SOCIAL',video:'VIDEO & DISCOVERY',ai:'AI WORKSPACE',security:'PRIVACY & RESEARCH',settings:'All modules'};state.group=map[key]||'All modules';state.query='';render();if(key==='ai')showAI();if(key==='settings')showSettings();}));
-  document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>{const m=modules.find(x=>x.name===b.dataset.detail);if(m.deviceType){showDeviceSetup(m.deviceType);return;}document.querySelector('#dialog-content').innerHTML=`<div class="eyebrow">${m.group}</div><div class="dialog-icon">${m.icon}</div><h2>${m.name}</h2><p>${m.desc}</p><div class="dialog-status">STATUS <b>${m.status}</b></div><p class="dialog-note">This is an upstream reference, not a claim that its original functionality is already integrated into Master Studio.</p><a class="primary-btn dialog-link" href="${m.url}" target="_blank" rel="noreferrer">Open upstream repository ↗</a>`;document.querySelector('#module-dialog').showModal();}));
+  document.querySelectorAll('[data-view-all]').forEach(b=>b.addEventListener('click',()=>{state.group='All modules';state.query='';render();document.querySelector('#group').value='All modules';document.querySelector('#search').focus();document.querySelector('#module-grid').innerHTML=modules.map(card).join('');document.querySelector('.all-modules-row span').innerHTML='Showing <b>19</b> catalogued modules';}));
+  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;const map={dashboard:'All modules',modules:'All modules',website:'WEBSITE STUDIO',devices:'DEVICE STUDIO',live:'LIVE & SOCIAL',video:'VIDEO & DISCOVERY',ai:'AI WORKSPACE',security:'PRIVACY & RESEARCH',settings:'All modules'};state.group=map[key]||'All modules';state.query='';render();if(key==='ai')showAI();if(key==='settings')showSettings();}));
+  document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>{const m=modules.find(x=>x.name===b.dataset.detail);if(m.deviceType){showDeviceSetup(m.deviceType);return;}if(m.websiteStudio){showWebsiteDesignStudio();return;}document.querySelector('#dialog-content').innerHTML=`<div class="eyebrow">${m.group}</div><div class="dialog-icon">${m.icon}</div><h2>${m.name}</h2><p>${m.desc}</p><div class="dialog-status">STATUS <b>${m.status}</b></div><p class="dialog-note">This is an upstream reference, not a claim that its original functionality is already integrated into Master Studio.</p><a class="primary-btn dialog-link" href="${m.url}" target="_blank" rel="noreferrer">Open upstream repository ↗</a>`;document.querySelector('#module-dialog').showModal();}));
   document.querySelector('[data-close]').addEventListener('click',()=>document.querySelector('#module-dialog').close());
   document.querySelector('#module-dialog').addEventListener('click',e=>{if(e.target.id==='module-dialog')e.target.close();});
   document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('#search')?.focus();}});
@@ -180,6 +183,11 @@ async function endDeviceSession() {
   } catch(err) {
     out.innerHTML='<p class="validation-error">'+escapeHTML(err.message||'Could not end session')+'</p>';
   }
+}
+
+function showWebsiteDesignStudio() {
+  mountWebsiteDesignStudio(document.querySelector('#dialog-content'));
+  document.querySelector('#module-dialog').showModal();
 }
 
 function showAI() {

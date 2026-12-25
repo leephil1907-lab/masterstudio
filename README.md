@@ -4,6 +4,7 @@ A unified, modular workspace for creator media, livestream tooling, video discov
 
 ## Included modules
 
+- **Website Design Studio** — interactive design-pattern workspace with responsive previews, editable headlines and accent colors, and layout examples inspired by the WebSiteDesign course repository. The examples are newly authored; original coursework files and assets are not copied.
 - **TikTokLive** — livestream event integration reference; requires authorized credentials and API-compliant access.
 - **AutoSocial** — social publishing workflow reference; use official platform APIs and user-approved actions.
 - **VidBee** — video discovery/download workflow reference; respect creator rights and source-platform terms.
