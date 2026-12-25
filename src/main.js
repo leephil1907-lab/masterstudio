@@ -1,4 +1,6 @@
 import './style.css';
+import './design-lab.css';
+import { showDesignLab } from './design-lab.js';
 
 const modules = [
   {name:'TikTokLive', group:'LIVE & SOCIAL', icon:'◉', desc:'Livestream event monitoring and creator interaction workflows.', status:'Reference', tags:['Livestream','Events'], url:'https://github.com/leephil1907-lab/TikTokLive'},
@@ -17,14 +19,15 @@ const modules = [
   {name:'SNI Spoofing', group:'PRIVACY & RESEARCH', icon:'⌘', desc:'Network research reference for isolated, authorized testing only.', status:'Review needed', tags:['Networking','Lab'], url:'https://github.com/leephil1907-lab/SNI-Spoofing'},
   {name:'Android Keylogger with Email', group:'PRIVACY & RESEARCH', icon:'⌑', desc:'High-risk source reference. No key capture, email exfiltration, or covert monitoring is implemented.', status:'Restricted review', tags:['Android','Security'], url:'https://github.com/leephil1907-lab/Android-keylogger-with-email'},
   {name:'BeeLogger', group:'PRIVACY & RESEARCH', icon:'⌑', desc:'High-risk source reference; review only, with no credential collection or covert tracking.', status:'Restricted review', tags:['Security','Review'], url:'https://github.com/leephil1907-lab/BeeLogger'},
+  {name:'Web Design Lab', group:'DESIGN & DEVELOPMENT', icon:'✧', desc:'Responsive layout, content-card, typography, and accessible form patterns with live previews.', status:'Ready', tags:['UI patterns','Responsive','Preview'], url:'https://github.com/leephil1907-lab/WebSiteDesign'},
   {name:'Hez_code', group:'DEVELOPER TOOLS', icon:'⌘', desc:'Developer source reference awaiting repository and dependency review.', status:'Review needed', tags:['Code','Research'], url:'https://github.com/hezxss1/Hez_code'},
   {name:'XX-Net', group:'NETWORK & PRIVACY', icon:'⇄', desc:'Network/privacy project reference; verify source, configuration, and legal usage.', status:'Review needed', tags:['Networking','Privacy'], url:'https://github.com/XX-net/XX-Net'}
 ];
 
 const state = {query:'', group:'All modules', theme:'dark', deviceAccessKey:'', activeDeviceSession:null};
-const icon = (name) => ({dashboard:'▦',modules:'▧',live:'◉',video:'▷',ai:'✳',security:'⌘',settings:'⚙',devices:'▯'}[name] || '•');
+const icon = (name) => ({dashboard:'▦',modules:'▧',live:'◉',video:'▷',ai:'✳',security:'⌘',settings:'⚙',devices:'▯',design:'✧'}[name] || '•');
 const nav = [
-  ['dashboard','Overview'],['modules','Module library'],['devices','Cloud phone & emulator'],['live','Live & social'],['video','Video studio'],['ai','Local AI'],['security','Privacy & research'],['settings','Settings']
+  ['dashboard','Overview'],['modules','Module library'],['design','Web Design Lab'],['devices','Cloud phone & emulator'],['live','Live & social'],['video','Video studio'],['ai','Local AI'],['security','Privacy & research'],['settings','Settings']
 ];
 
 function render() {
@@ -35,7 +38,7 @@ function render() {
       <a class="brand" href="#" aria-label="Master Studio home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 24V8h4.2l6.8 9.1L22.8 8H27v16h-4V14.1l-7 9-7-9V24z" fill="currentColor"/></svg></span><span>master<span class="muted">studio</span><small>CREATOR OPERATING SYSTEM</small></span></a>
       <div class="workspace"><span class="workspace-avatar">MS</span><span><b>Master workspace</b><small>Personal environment</small></span><span class="chevron">⌄</span></div>
       <div class="nav-label">WORKSPACE</div>
-      <nav>${nav.map(([key,label])=>`<button class="nav-item ${(state.group==='All modules'&&key==='dashboard')||(state.group===label)?'active':''}" data-nav="${key}"><span class="nav-icon">${icon(key)}</span>${label}${key==='modules'?'<span class="nav-count">18</span>':''}</button>`).join('')}</nav>
+      <nav>${nav.map(([key,label])=>`<button class="nav-item ${(state.group==='All modules'&&key==='dashboard')||(state.group===label)?'active':''}" data-nav="${key}"><span class="nav-icon">${icon(key)}</span>${label}${key==='modules'?'<span class="nav-count">19</span>':''}</button>`).join('')}</nav>
       <div class="sidebar-bottom"><div class="status-line"><span class="pulse"></span><span>Workspace operational</span></div><div class="profile"><div class="profile-avatar">C</div><div><b>Creator workspace</b><small>Local-first setup</small></div></div></div>
     </aside>
     <main class="main">
@@ -74,8 +77,8 @@ function bind() {
   document.querySelector('#group').addEventListener('change',e=>{state.group=e.target.value;render();});
   document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';render();}));
   document.querySelectorAll('[data-view-all]').forEach(b=>b.addEventListener('click',()=>{state.group='All modules';state.query='';render();document.querySelector('#group').value='All modules';document.querySelector('#search').focus();document.querySelector('#module-grid').innerHTML=modules.map(card).join('');document.querySelector('.all-modules-row span').innerHTML='Showing <b>18</b> catalogued modules';}));
-  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;const map={dashboard:'All modules',modules:'All modules',devices:'DEVICE STUDIO',live:'LIVE & SOCIAL',video:'VIDEO & DISCOVERY',ai:'AI WORKSPACE',security:'PRIVACY & RESEARCH',settings:'All modules'};state.group=map[key]||'All modules';state.query='';render();if(key==='ai')showAI();if(key==='settings')showSettings();}));
-  document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>{const m=modules.find(x=>x.name===b.dataset.detail);if(m.deviceType){showDeviceSetup(m.deviceType);return;}document.querySelector('#dialog-content').innerHTML=`<div class="eyebrow">${m.group}</div><div class="dialog-icon">${m.icon}</div><h2>${m.name}</h2><p>${m.desc}</p><div class="dialog-status">STATUS <b>${m.status}</b></div><p class="dialog-note">This is an upstream reference, not a claim that its original functionality is already integrated into Master Studio.</p><a class="primary-btn dialog-link" href="${m.url}" target="_blank" rel="noreferrer">Open upstream repository ↗</a>`;document.querySelector('#module-dialog').showModal();}));
+  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.nav;const map={dashboard:'All modules',modules:'All modules',design:'All modules',devices:'DEVICE STUDIO',live:'LIVE & SOCIAL',video:'VIDEO & DISCOVERY',ai:'AI WORKSPACE',security:'PRIVACY & RESEARCH',settings:'All modules'};state.group=map[key]||'All modules';state.query='';render();if(key==='ai')showAI();if(key==='settings')showSettings();if(key==='design')showDesignLab(document.querySelector('#module-dialog'));}));
+  document.querySelectorAll('[data-detail]').forEach(b=>b.addEventListener('click',()=>{const m=modules.find(x=>x.name===b.dataset.detail);if(m.name==='Web Design Lab'){showDesignLab(document.querySelector('#module-dialog'));return;}if(m.deviceType){showDeviceSetup(m.deviceType);return;}document.querySelector('#dialog-content').innerHTML=`<div class="eyebrow">${m.group}</div><div class="dialog-icon">${m.icon}</div><h2>${m.name}</h2><p>${m.desc}</p><div class="dialog-status">STATUS <b>${m.status}</b></div><p class="dialog-note">This is an upstream reference, not a claim that its original functionality is already integrated into Master Studio.</p><a class="primary-btn dialog-link" href="${m.url}" target="_blank" rel="noreferrer">Open upstream repository ↗</a>`;document.querySelector('#module-dialog').showModal();}));
   document.querySelector('[data-close]').addEventListener('click',()=>document.querySelector('#module-dialog').close());
   document.querySelector('#module-dialog').addEventListener('click',e=>{if(e.target.id==='module-dialog')e.target.close();});
   document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('#search')?.focus();}});
