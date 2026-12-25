@@ -2,6 +2,8 @@
 
 | Module | Upstream | Status | Next implementation step |
 |---|---|---|---|
+| Website Design Studio | https://github.com/leephil1907-lab/WebSiteDesign | Interactive preview module added | Extend the pattern library with saved projects and validated code export; retain original-source attribution and license review |
+|---|---|---|---|
 | TikTokLive | https://github.com/leephil1907-lab/TikTokLive | Catalogued; not connected | Inspect API, authentication, events, and upstream license; use only permitted access |
 | AutoSocial | https://github.com/Katzca/AutoSocial | Catalogued; not connected | Inspect platform adapters and implement official API integrations with approval gates |
 | VidBee | https://github.com/nexmoe/VidBee | Catalogued; not connected | Inspect supported sources and rights/terms constraints before enabling downloads |
